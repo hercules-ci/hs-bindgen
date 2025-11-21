@@ -1666,8 +1666,10 @@ functionDecs safety opts haddockConfig moduleName info f _spec =
         { foreignImportName       = importName
         , foreignImportResultType = resType
         , foreignImportParameters = if areFancy then ffiParams else ffiParsedArgs
-        , foreignImportOrigName   = T.pack wrapperName
-        , foreignImportCallConv   = CallConvUserlandCAPI userlandCapiWrapper
+        , foreignImportOrigName   = T.pack $ if areFancy then wrapperName else innerName
+        , foreignImportCallConv   = if areFancy
+                                    then CallConvUserlandCAPI userlandCapiWrapper
+                                    else CallConvGhcCCall ImportAsValue
         , foreignImportOrigin     = Origin.Function f
         , foreignImportComment    = (if areFancy then Just nonFancyComment else mbFFIComment) <> ioComment
         , foreignImportSafety     = safety

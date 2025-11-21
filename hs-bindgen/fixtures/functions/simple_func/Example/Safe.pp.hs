@@ -1,46 +1,10 @@
 {-# LANGUAGE CApiFFI #-}
 {-# LANGUAGE NoImplicitPrelude #-}
-{-# LANGUAGE TemplateHaskell #-}
-{-# OPTIONS_HADDOCK prune #-}
 
 module Example.Safe where
 
 import qualified Foreign.C as FC
-import qualified HsBindgen.Runtime.Prelude
 import Prelude (IO)
-
-$(HsBindgen.Runtime.Prelude.addCSource (HsBindgen.Runtime.Prelude.unlines
-  [ "#include <functions/simple_func.h>"
-  , "double hs_bindgen_test_functionssimple_func_4b858faf89c6033a ("
-  , "  double arg1"
-  , ")"
-  , "{"
-  , "  return erf(arg1);"
-  , "}"
-  , "double hs_bindgen_test_functionssimple_func_175251e70d29cd73 ("
-  , "  double arg1,"
-  , "  double arg2,"
-  , "  double arg3"
-  , ")"
-  , "{"
-  , "  return bad_fma(arg1, arg2, arg3);"
-  , "}"
-  , "void hs_bindgen_test_functionssimple_func_bda1aaa13afe437a (void)"
-  , "{"
-  , "  no_args();"
-  , "}"
-  , "void hs_bindgen_test_functionssimple_func_8d4283a1963012db (void)"
-  , "{"
-  , "  no_args_no_void();"
-  , "}"
-  , "signed int hs_bindgen_test_functionssimple_func_51ad12b64aea929d ("
-  , "  char arg1,"
-  , "  double arg2"
-  , ")"
-  , "{"
-  , "  return fun(arg1, arg2);"
-  , "}"
-  ]))
 
 {-| __C declaration:__ @erf@
 
@@ -48,7 +12,7 @@ $(HsBindgen.Runtime.Prelude.addCSource (HsBindgen.Runtime.Prelude.unlines
 
     __exported by:__ @functions\/simple_func.h@
 -}
-foreign import ccall safe "hs_bindgen_test_functionssimple_func_4b858faf89c6033a" erf ::
+foreign import ccall safe "erf" erf ::
      FC.CDouble
      {- ^ __C declaration:__ @arg@
      -}
@@ -60,7 +24,7 @@ foreign import ccall safe "hs_bindgen_test_functionssimple_func_4b858faf89c6033a
 
     __exported by:__ @functions\/simple_func.h@
 -}
-foreign import ccall safe "hs_bindgen_test_functionssimple_func_175251e70d29cd73" bad_fma ::
+foreign import ccall safe "bad_fma" bad_fma ::
      FC.CDouble
      {- ^ __C declaration:__ @x@
      -}
@@ -78,7 +42,7 @@ foreign import ccall safe "hs_bindgen_test_functionssimple_func_175251e70d29cd73
 
     __exported by:__ @functions\/simple_func.h@
 -}
-foreign import ccall safe "hs_bindgen_test_functionssimple_func_bda1aaa13afe437a" no_args ::
+foreign import ccall safe "no_args" no_args ::
      IO ()
 
 {-| __C declaration:__ @no_args_no_void@
@@ -87,7 +51,7 @@ foreign import ccall safe "hs_bindgen_test_functionssimple_func_bda1aaa13afe437a
 
     __exported by:__ @functions\/simple_func.h@
 -}
-foreign import ccall safe "hs_bindgen_test_functionssimple_func_8d4283a1963012db" no_args_no_void ::
+foreign import ccall safe "no_args_no_void" no_args_no_void ::
      IO ()
 
 {-| __C declaration:__ @fun@
@@ -96,7 +60,7 @@ foreign import ccall safe "hs_bindgen_test_functionssimple_func_8d4283a1963012db
 
     __exported by:__ @functions\/simple_func.h@
 -}
-foreign import ccall safe "hs_bindgen_test_functionssimple_func_51ad12b64aea929d" fun ::
+foreign import ccall safe "fun" fun ::
      FC.CChar
      {- ^ __C declaration:__ @x@
      -}
